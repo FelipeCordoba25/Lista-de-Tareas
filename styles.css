@@ -1,0 +1,173 @@
+:root {
+    --color-primario: #3498db;
+    --color-primario-hover: #2980b9;
+    --color-completada: #2ecc71;
+    --color-pendiente: #e74c3c;
+    --color-fondo: #2c3e50;
+    --color-blanco: #ffffff;
+    --color-texto-claro: #ecf0f1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-fondo);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#container {
+    background-color: var(--color-blanco);
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    padding: 30px;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Controles superiores */
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+#taskInput {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--color-primario);
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+}
+
+#taskInput:focus {
+    border-color: var(--color-primario-hover);
+}
+
+#filterSelect {
+    padding: 12px;
+    border: 2px solid var(--color-primario);
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: var(--color-blanco);
+    outline: none;
+}
+
+#addTaskBtn {
+    width: 45px;
+    height: 45px;
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+#addTaskBtn:hover {
+    background-color: var(--color-primario-hover);
+    transform: scale(1.1);
+}
+
+/* Lista de tareas */
+#taskList {
+    list-style: none;
+}
+
+#taskList li {
+    background-color: var(--color-pendiente);
+    color: var(--color-blanco);
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+#taskList li.completada {
+    background-color: var(--color-completada);
+    opacity: 0.8;
+}
+
+/* Texto de la tarea */
+.task-text {
+    flex: 1;
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.task-text.tachado {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+/* Contenedor de botones */
+.task-buttons {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Botones de acción */
+.btn-check,
+.btn-delete {
+    background-color: var(--color-blanco);
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+    font-size: 18px;
+}
+
+.btn-check {
+    color: var(--color-completada);
+}
+
+.btn-check:hover {
+    background-color: var(--color-completada);
+    color: var(--color-blanco);
+    transform: scale(1.1);
+}
+
+.btn-delete {
+    color: var(--color-pendiente);
+}
+
+.btn-delete:hover {
+    background-color: var(--color-pendiente);
+    color: var(--color-blanco);
+    transform: scale(1.1);
+}
+
+/* Mensaje de sin tareas */
+.no-tasks {
+    text-align: center;
+    color: #7f8c8d;
+    padding: 30px;
+    font-style: italic;
+}
